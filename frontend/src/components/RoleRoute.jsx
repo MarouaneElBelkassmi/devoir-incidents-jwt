@@ -1,0 +1,8 @@
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+
+/** Pages réservées à certains rôles. */
+export default function RoleRoute({ roles }) {
+  const { user } = useAuth();
+  return roles.includes(user?.role) ? <Outlet /> : <Navigate to="/forbidden" replace />;
+}
