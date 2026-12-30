@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+.env
+.idea/
+.vscode/
+*.log
+rapport/*.aux
+rapport/*.toc
+rapport/*.out
+rapport/*.zip
