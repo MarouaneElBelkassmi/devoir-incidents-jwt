@@ -1,0 +1,35 @@
+meta {
+  name: 9. Incident avec des données invalides
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/incidents
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{employee1Token}}
+}
+
+body:json {
+  {
+    "title": "",
+    "description": " ",
+    "category": "MALWARE"
+  }
+}
+
+tests {
+  test("Statut 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Données invalides");
+  });
+  test("Erreurs par champ", function () {
+    expect(res.getBody().errors).to.have.keys("title", "description", "priority");
+  });
+}

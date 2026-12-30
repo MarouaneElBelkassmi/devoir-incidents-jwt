@@ -1,0 +1,21 @@
+meta {
+  name: Affectation au technicien A
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/api/incidents/{{incidentId}}/assign/2
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Statut 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

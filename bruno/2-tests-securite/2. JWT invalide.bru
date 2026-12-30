@@ -1,0 +1,24 @@
+meta {
+  name: 2. JWT invalide
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/profile
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: abc.def.ghi
+}
+
+tests {
+  test("Statut 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Token invalide");
+  });
+}

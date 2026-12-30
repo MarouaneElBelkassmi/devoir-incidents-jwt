@@ -1,0 +1,30 @@
+meta {
+  name: 3. JWT expiré (attend l'expiration réelle)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/profile
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{employee1Token}}
+}
+
+script:pre-request {
+  // Attend la fin de vie réelle du token (JWT_ACCESS_EXPIRATION, 5 minutes par défaut)
+  const { exp } = require("jsonwebtoken").decode(bru.getVar("employee1Token"));
+  await bru.sleep(Math.max(0, exp * 1000 - Date.now() + 1500));
+}
+
+tests {
+  test("Statut 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Token expiré");
+  });
+}

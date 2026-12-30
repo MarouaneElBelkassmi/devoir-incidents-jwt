@@ -1,0 +1,28 @@
+meta {
+  name: Connexion employé 1
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: noauth
+}
+
+body:json {
+  {
+    "email": "employe1.{{run}}@incidents.ma",
+    "password": "{{employeePassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("employee1Token", res.getBody().token);
+}
+
+tests {
+  test("Statut 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

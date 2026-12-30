@@ -1,0 +1,29 @@
+meta {
+  name: Inscription employé 2
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: noauth
+}
+
+body:json {
+  {
+    "fullName": "Employé 2",
+    "email": "employe2.{{run}}@incidents.ma",
+    "password": "{{employeePassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("employee2Id", res.getBody().id);
+}
+
+tests {
+  test("Statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

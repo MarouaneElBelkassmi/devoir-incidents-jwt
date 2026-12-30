@@ -1,0 +1,28 @@
+meta {
+  name: Connexion administrateur
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: noauth
+}
+
+body:json {
+  {
+    "email": "admin@incidents.ma",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("adminToken", res.getBody().token);
+}
+
+tests {
+  test("Statut 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

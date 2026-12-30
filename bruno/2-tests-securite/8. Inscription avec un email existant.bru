@@ -1,0 +1,28 @@
+meta {
+  name: 8. Inscription avec un email existant
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: noauth
+}
+
+body:json {
+  {
+    "fullName": "Doublon",
+    "email": "employe1.{{run}}@incidents.ma",
+    "password": "{{employeePassword}}"
+  }
+}
+
+tests {
+  test("Statut 409", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Email déjà utilisé");
+  });
+}

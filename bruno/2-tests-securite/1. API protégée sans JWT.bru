@@ -1,0 +1,20 @@
+meta {
+  name: 1. API protégée sans JWT
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/profile
+  body: none
+  auth: noauth
+}
+
+tests {
+  test("Statut 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Authentification requise");
+  });
+}

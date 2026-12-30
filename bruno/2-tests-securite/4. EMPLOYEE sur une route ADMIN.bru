@@ -1,0 +1,24 @@
+meta {
+  name: 4. EMPLOYEE sur une route ADMIN
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/admin/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{employee1Token}}
+}
+
+tests {
+  test("Statut 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+  test("Message attendu", function () {
+    expect(res.getBody().message).to.include("Accès interdit");
+  });
+}

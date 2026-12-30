@@ -1,0 +1,33 @@
+meta {
+  name: Inscription employé 1
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: noauth
+}
+
+body:json {
+  {
+    "fullName": "Employé 1",
+    "email": "employe1.{{run}}@incidents.ma",
+    "password": "{{employeePassword}}",
+    "role": "ADMIN"
+  }
+}
+
+script:pre-request {
+  bru.setVar("run", Date.now());
+}
+
+tests {
+  test("Statut 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("Le rôle demandé est ignoré", function () {
+    expect(res.getBody().role).to.equal("EMPLOYEE");
+  });
+}
